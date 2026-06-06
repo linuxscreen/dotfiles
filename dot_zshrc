@@ -72,10 +72,6 @@ ZSH_THEME="robbyrussell"
 # Add wisely, as too many plugins slow down shell startup.
 plugins=(git zsh-autosuggestions zsh-syntax-highlighting zsh-history-substring-search)
 
-if command -v chezmoi >/dev/null 2>&1; then
-    source <(chezmoi completion zsh)
-fi
-
 source $ZSH/oh-my-zsh.sh
 
 # User configuration
@@ -112,9 +108,14 @@ bindkey "$terminfo[kcud1]" history-substring-search-down
 ## fix terminal synchronization file problem
 precmd () { echo -n "\x1b]1337;CurrentDir=$(pwd)\x07" }
 
-## custom
-source ~/.custom.zsh 2>/dev/null
-
 fpath=(~/.zsh/zsh-completions/src $fpath)
 autoload -U compinit
 compinit
+
+# source command must after compinit
+if command -v chezmoi >/dev/null 2>&1; then
+    source <(chezmoi completion zsh)
+fi
+
+## custom
+source ~/.custom.zsh 2>/dev/null
