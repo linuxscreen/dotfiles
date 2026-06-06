@@ -1,0 +1,15 @@
+" close mouse function
+:set mouse-=a
+
+" set the tab width in the editor to 4 spaces
+set tabstop=4
+
+" set the number of spaces automatically inserted when the Tab key is pressed to 4
+set softtabstop=4
+
+" set the number of spaces for automatic indentation (such as using >> or automatic formatting) to 4
+set shiftwidth=4
+
+" automatically convert the Tab key to the corresponding space (recommended: to prevent code from displaying inconsistently in different editors)
+set expandtab
+
