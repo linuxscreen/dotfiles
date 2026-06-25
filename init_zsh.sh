@@ -2,7 +2,11 @@
 if [ "$(uname -o)" = "Android" ]; then
   apt install zsh git -y
 else
-  sudo apt install zsh git -y
+  if command -v pacman &>/dev/null; then
+    sudo pacman -S --noconfirm zsh git
+  elif command -v apt &>/dev/null; then
+    sudo apt install zsh git -y
+  fi
 fi
 
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh | sed '/exec zsh -l/d') --skip-chsh --keep-zshrc"
